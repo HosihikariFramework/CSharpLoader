@@ -69,23 +69,23 @@ jobs:
           VERSION: ${{ steps.version.outputs.value }}
         run: |
           set -euo pipefail
-          zip="artifacts/hosihikari-csharp-$VERSION.zip"
-          unzip -l "$zip" | grep -q 'plugins/hosihikari-csharp/'
-          test "$(unzip -p "$zip" sei.json | jq -r .name)" = hosihikari-csharp
-          test "$(unzip -p "$zip" sei.json | jq -r .version)" = "$VERSION"
-          test "$(unzip -p "$zip" sei.json | jq -r .schemaVersion)" = 3
-          test "$(unzip -p "$zip" sei.json | jq -r .artifact.layout)" = root
+          archive="artifacts/hosihikari-csharp-$VERSION.sei"
+          tar -tzf "$archive" | grep -q 'plugins/hosihikari-csharp/'
+          test "$(tar -xOzf "$archive" sei.json | jq -r .name)" = hosihikari-csharp
+          test "$(tar -xOzf "$archive" sei.json | jq -r .version)" = "$VERSION"
+          test "$(tar -xOzf "$archive" sei.json | jq -r .schemaVersion)" = 3
+          test "$(tar -xOzf "$archive" sei.json | jq -r .artifact.layout)" = root
 
       - uses: actions/upload-artifact@v7
         with:
           name: package
-          path: provider/artifacts/*.zip
+          path: provider/artifacts/*.sei
 
       - name: 发布
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v3
         with:
-          files: provider/artifacts/*.zip
+          files: provider/artifacts/*.sei
           body: |
             See the release notes:
             https://hoshi.srcz.one/framework/releases/
@@ -106,7 +106,7 @@ jobs:
             exit 0
           fi
 
-          asset="hosihikari-csharp-$VERSION.zip"
+          asset="hosihikari-csharp-$VERSION.sei"
           file="provider/artifacts/$asset"
           url="https://github.com/$GITHUB_REPOSITORY/releases/download/v$VERSION/$asset"
           sha=$(sha256sum "$file" | cut -d' ' -f1)
@@ -121,7 +121,7 @@ jobs:
           fi
 
           # 索引里的依赖直接取包里的 sei.json：归档元数据与索引条目是同一次生成的，抄死值迟早对不上。
-          deps=$(unzip -p "$file" sei.json | jq -c '.dependencies // []')
+          deps=$(tar -xOzf "$file" sei.json | jq -c '.dependencies // []')
           body=$(cat <<EOF
           ### Sei name
 
