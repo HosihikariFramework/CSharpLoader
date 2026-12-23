@@ -91,7 +91,13 @@ $sei = Join-Path $root 'sei.json'
     }
 } | ConvertTo-Json -Depth 6 | Set-Content $sei -Encoding utf8NoBOM
 
-$zip = Join-Path $root "$name-$Version.zip"
-if (Test-Path $zip) { Remove-Item $zip -Force }
-Compress-Archive -Path $packageRoot, $sei -DestinationPath $zip
-Write-Host "packed $zip"
+$archive = Join-Path $root "$name-$Version.sei"
+if (Test-Path $archive) { Remove-Item $archive -Force }
+Push-Location $root
+try {
+    & tar -czf "$name-$Version.sei" plugins sei.json
+    if ($LASTEXITCODE -ne 0) { throw 'packing the sei archive failed' }
+} finally {
+    Pop-Location
+}
+Write-Host "packed $archive"
