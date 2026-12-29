@@ -16,8 +16,9 @@ in-process. Other languages go through the generic out-of-process loader
 
 ## Templates
 
-Start from [CSharpPluginTemplate](https://github.com/HosihikariFramework/CSharpPluginTemplate): copy
-it into `plugins/`, rename the plugin, and restart. For a precompiled assembly, use the
+Start from [CSharpPluginTemplate](https://github.com/HosihikariFramework/CSharpPluginTemplate): rename
+the plugin, pack it with `pack.ps1` (or `pack.sh`), copy `dist/<name>/` into `plugins/`, and restart.
+For a precompiled assembly, use the
 [`dotnet new` template](https://www.nuget.org/packages/Hosihikari.Plugin.Templates).
 
 ## What a plugin package looks like

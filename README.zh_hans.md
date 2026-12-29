@@ -13,8 +13,8 @@ C# 插件因此拿到与其他程序集插件一样的承诺：每插件的依�
 
 ## 模板
 
-从 [CSharpPluginTemplate](https://github.com/HosihikariFramework/CSharpPluginTemplate) 开始：复制到
-`plugins/`，改名后重启。预编译程序集用
+从 [CSharpPluginTemplate](https://github.com/HosihikariFramework/CSharpPluginTemplate) 开始：改名，
+用 `pack.ps1`（或 `pack.sh`）打包，把 `dist/<名字>/` 复制到 `plugins/` 后重启。预编译程序集用
 [`dotnet new` 模板](https://www.nuget.org/packages/Hosihikari.Plugin.Templates)。
 
 ## 插件包长什么样
